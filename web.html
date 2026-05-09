@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movie King</title>
+    <link rel="stylesheet" href="styless.css" />
+</head>
+<body>
+    <header>
+        <h1>Movieking</h1>
+        <nav>
+            <a href="#latest">Latest Movies</a>
+            <a href="#categories">Categories</a>
+            <a href="#downloads">Downloads</a>
+        </nav>
+    </header>
+
+    <section id="latest" class="movie-section">
+        <h2>Latest Movies</h2>
+        <div id="latestGrid" class="movie-grid"></div>
+    </section>
+
+    <section id="categories" class="movie-section">
+        <h2>Categories</h2>
+        <div class="cat-grid">
+            <button onclick="filterCategory('action')">Action</button>
+            <button onclick="filterCategory('drama')">Drama</button>
+            <button onclick="filterCategory('comedy')">Comedy</button>
+            <button onclick="filterCategory('Kdrama')">Kdrama</button>
+        </div>
+        <div class="movie-grid" id="categoryGrid"></div>
+    </section>
+
+    <section id="downloads" class="movie-section">
+        <button><h2>Download Area</h2></button>
+        <div class="movie-grid" id="downloadGrid"></div>
+        
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

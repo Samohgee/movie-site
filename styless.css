@@ -1,0 +1,102 @@
+/* styless.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #0e0e0e;
+    color: #fff;
+}
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1a1a1a;
+    padding: 20px;
+}
+header h1 {
+    color: #ffcc00;
+}
+nav a {
+    margin-left: 15px;
+    color: #fff;
+    text-decoration: none;
+}
+.movie-section {
+    padding: 30px;
+}
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 15px;
+}
+.movie-card {
+    background: #1c1c1c;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+.movie-card img {
+    width: 100%;
+    border-radius: 8px;
+}
+.movie-card button {
+    margin-top: 10px;
+    padding: 10px;
+    width: 100%;
+    background: #ffcc00;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+/* script.js */
+const latestMovies = [
+    { title: "The Rogue King", img: "https://via.placeholder.com/200x300", link: "#" },
+    { title: "Shadow Night", img: "https://via.placeholder.com/200x300", link: "#" },
+    { title: "Blood Storm", img: "https://via.placeholder.com/200x300", link: "#" }
+];
+
+const categories = {
+    action: [ { title: "Action Hero", img: "https://via.placeholder.com/200x300", link: "#" } ],
+    drama: [ { title: "Deep Tears", img: "https://via.placeholder.com/200x300", link: "#" } ],
+    comedy: [ { title: "Laugh Riot", img: "https://via.placeholder.com/200x300", link: "#" } ],
+    horror: [ { title: "Dark Cellar", img: "https://via.placeholder.com/200x300", link: "#" } ]
+};
+
+function loadLatest() {
+    const box = document.getElementById("latestGrid");
+    latestMovies.forEach(m => {
+        box.innerHTML += card(m);
+    });
+}
+
+function filterCategory(cat) {
+    const box = document.getElementById("categoryGrid");
+    box.innerHTML = "";
+    categories[cat].forEach(m => box.innerHTML += card(m));
+}
+
+function loadDownloads() {
+    const box = document.getElementById("downloadGrid");
+    latestMovies.forEach(m => {
+        box.innerHTML += card(m, true);
+    });
+}
+
+function card(movie, download = false) {
+    return `
+        <div class="movie-card">
+            <img src="${movie.img}" alt="movie" />
+            <h3>${movie.title}</h3>
+            ${download ? `<button>Download</button>` : `<button>Watch</button>`}
+        </div>
+    `;
+}
+
+window.onload = () => {
+    loadLatest();
+    loadDownloads();
+};
